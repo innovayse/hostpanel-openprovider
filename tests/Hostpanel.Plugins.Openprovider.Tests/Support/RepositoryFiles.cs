@@ -1,3 +1,4 @@
+using System.Text;
 using System.Text.Json;
 
 namespace Hostpanel.Plugins.Openprovider.Tests.Support;
@@ -66,5 +67,38 @@ internal static class RepositoryFiles
     public static JsonDocument ManifestDocument()
     {
         return JsonDocument.Parse(ManifestText());
+    }
+
+    /// <summary>
+    /// Reads the pixel size of a WebP image from its header.
+    /// </summary>
+    /// <param name="bytes">The file content.</param>
+    /// <returns>
+    /// The width and height, or <see langword="null"/> when the content is not a lossy, lossless or extended WebP
+    /// image.
+    /// </returns>
+    public static (int Width, int Height)? WebpSize(byte[] bytes)
+    {
+        if (bytes.Length < 30
+            || Encoding.ASCII.GetString(bytes, 0, 4) != "RIFF"
+            || Encoding.ASCII.GetString(bytes, 8, 4) != "WEBP")
+        {
+            return null;
+        }
+
+        switch (Encoding.ASCII.GetString(bytes, 12, 4))
+        {
+            case "VP8 ":
+                return (BitConverter.ToUInt16(bytes, 26) & 0x3FFF, BitConverter.ToUInt16(bytes, 28) & 0x3FFF);
+            case "VP8L":
+                var bits = BitConverter.ToUInt32(bytes, 21);
+                return ((int)(bits & 0x3FFF) + 1, (int)((bits >> 14) & 0x3FFF) + 1);
+            case "VP8X":
+                return (
+                    (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16)) + 1,
+                    (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16)) + 1);
+            default:
+                return null;
+        }
     }
 }

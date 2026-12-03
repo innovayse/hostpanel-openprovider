@@ -7,6 +7,8 @@
   "description": "Registers, transfers and renews domains through the Openprovider REST API, and manages nameservers, lock, contacts and DNS records.",
   "type": "Registrar",
   "category": "Domains / Registrar",
+  "tags": ["domains", "registrar", "dns", "openprovider"],
+  "icon": "assets/icon.svg",
   "entryPoint": "Hostpanel.Plugins.Openprovider.OpenproviderRegistrarPlugin",
   "sdkVersion": "1.0",
   "sdkPackageVersion": "3.19.0",
