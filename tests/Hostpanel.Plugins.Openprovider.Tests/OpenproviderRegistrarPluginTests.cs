@@ -548,8 +548,12 @@ public sealed class OpenproviderRegistrarPluginTests
         var result = await PluginFixture.Create(server).RegisterAsync(context, CancellationToken.None);
 
         result.Outcome.Should().Be(PanelOperationOutcome.Succeeded);
-        server.Requests.First(r => r.Method == HttpMethod.Post && r.Path == "customers").Body!
-            .Should().Contain("\"country_code\":\"+374\"").And.Contain("\"subscriber_number\":\"10123456\"");
+        // Parsed, not matched as text: the JSON writer may escape "+" as +.
+        using var body = System.Text.Json.JsonDocument.Parse(
+            server.Requests.First(r => r.Method == HttpMethod.Post && r.Path == "customers").Body!);
+        var phone = body.RootElement.GetProperty("phone");
+        phone.GetProperty("country_code").GetString().Should().Be("+374");
+        phone.GetProperty("subscriber_number").GetString().Should().Be("10123456");
     }
 
     /// <summary>A retried transfer finds the domain already in the account and neither transfers nor creates handles again.</summary>
