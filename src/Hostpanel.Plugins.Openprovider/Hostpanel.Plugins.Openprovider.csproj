@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>Hostpanel.Plugins.Openprovider</RootNamespace>
+    <AssemblyName>Hostpanel.Plugins.Openprovider</AssemblyName>
+    <!-- Must equal "version" in plugin.json and the release tag without the v. -->
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ExcludeAssets="runtime" keeps Hostpanel.Sdk.dll out of the plugin output: the host already loads it, and a second
+         copy would break every cast. The SecretMember source generator ships under analyzers and still runs. -->
+    <PackageReference Include="Hostpanel.Sdk" ExcludeAssets="runtime" />
+    <None Include="plugin.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hostpanel.Plugins.Openprovider.Tests" />
+  </ItemGroup>
+
+</Project>

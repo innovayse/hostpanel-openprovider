@@ -1,0 +1,47 @@
+{
+  "manifestVersion": 2,
+  "id": "openprovider",
+  "name": "Openprovider",
+  "version": "1.0.0",
+  "author": "Innovayse",
+  "description": "Registers, transfers and renews domains through the Openprovider REST API, and manages nameservers, lock, contacts and DNS records.",
+  "type": "Registrar",
+  "category": "Domains / Registrar",
+  "entryPoint": "Hostpanel.Plugins.Openprovider.OpenproviderRegistrarPlugin",
+  "sdkVersion": "1.0",
+  "sdkPackageVersion": "3.19.0",
+  "minHostVersion": "0.12.0",
+  "license": "Proprietary",
+  "permissions": [],
+  "documentationUrl": "https://github.com/innovayse/hostpanel-openprovider#readme",
+  "supportUrl": "https://github.com/innovayse/hostpanel-openprovider/issues",
+  "showInIntegrations": true,
+  "integrationsCategory": "Registrar",
+  "capabilities": [ "registrarOperations", "registrarWhois" ],
+  "settings": [
+    { "key": "username", "label": "setting.username", "type": "text", "required": true, "connectionRole": "accountName",
+      "description": "setting.username.description" },
+    { "key": "password", "label": "setting.password", "type": "secret", "required": true, "connectionRole": "apiKey",
+      "description": "setting.password.description" },
+    { "key": "apiUrl", "label": "setting.apiUrl", "type": "url", "required": false, "connectionRole": "apiUrl",
+      "placeholder": "https://api.openprovider.eu/v1/", "description": "setting.apiUrl.description" },
+    { "key": "clientIp", "label": "setting.clientIp", "type": "text", "required": false, "connectionRole": "clientIp",
+      "description": "setting.clientIp.description" },
+    { "key": "testMode", "label": "setting.testMode", "type": "boolean", "required": false, "default": "false",
+      "connectionRole": "testMode", "description": "setting.testMode.description" }
+  ],
+  "locales": {
+    "en": {
+      "setting.username": "API username",
+      "setting.username.description": "The Openprovider user name that has API access.",
+      "setting.password": "API password",
+      "setting.password.description": "The password of that user. Stored encrypted by the host and never logged.",
+      "setting.apiUrl": "API address",
+      "setting.apiUrl.description": "Leave empty for the live API. Required in test mode: the HTTPS address of the Openprovider sandbox API.",
+      "setting.clientIp": "Allow-listed IP address",
+      "setting.clientIp.description": "The public IP address the API user is restricted to, when Openprovider asks for one at login.",
+      "setting.testMode": "Test mode",
+      "setting.testMode.description": "Call the sandbox address above and never the live API."
+    }
+  }
+}
