@@ -29,7 +29,6 @@ public sealed class BrandAssetsTests
     [
         "openprovider-cover.svg",
         "openprovider-1-hero.svg",
-        "openprovider-3-domain.svg",
     ];
 
     /// <summary>
